@@ -3,594 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marion Moranetz · Selected Work</title>
+<title>Marion Moranetz: things I've made</title>
 <meta name="description" content="Free tools for founders and small apps about how people decide, by Marion Moranetz.">
 <link rel="icon" href="data:,">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
-
-:root {
-  --bg:        #0A0A12;
-  --surface:   #12121E;
-  --surface-2: #1A1A2A;
-  --border:    #2A2A3A;
-  --ink:       #F4F4F5;
-  --ink-soft:  #C8C8D6;
-  --ink-mute:  #CCCCD6;
-  --ink-faint: #B1B1C1;
-  --accent:    #00D4FF;   /* cyan */
-  --pink:      #FF2D87;
-  --amber:     #F0B429;
-  --violet:    #8B5CF6;
-  --green:     #06D6A0;
-  --red:       #FF3366;
-  --sans:      'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --mono:      'JetBrains Mono', Menlo, monospace;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html, body {
-  font-family: var(--sans);
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 15px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  font-feature-settings: 'kern' 1, 'liga' 1;
-}
-
-.page {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 64px 28px 80px;
-}
-
-/* ── Header ──────────────────────────────────────────── */
-.header {
-  margin-bottom: 56px;
-}
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--accent);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-h1 {
-  font-size: clamp(36px, 6vw, 60px);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.02;
-  margin-bottom: 18px;
-  color: var(--ink);
-}
-.sub {
-  font-size: 17px;
-  color: var(--ink-soft);
-  max-width: 680px;
-  line-height: 1.55;
-  margin-bottom: 14px;
-}
-.sub .em { color: var(--ink); font-weight: 600; }
-
-.meta-bar {
-  display: flex;
-  gap: 20px;
-  margin-top: 24px;
-  flex-wrap: wrap;
-  font-size: 13px;
-  color: var(--ink-mute);
-  font-family: var(--mono);
-  letter-spacing: -0.01em;
-}
-.meta-bar a { color: var(--accent); text-decoration: none; }
-.meta-bar a:hover { text-decoration: underline; }
-
-/* ── Section ────────────────────────────────────────── */
-section { margin-bottom: 56px; }
-
-.section-head {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  margin-bottom: 24px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
-}
-.section-num {
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--accent);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-.section-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.015em;
-}
-.section-note {
-  margin-left: auto;
-  font-size: 12px;
-  color: var(--ink-mute);
-  font-family: var(--mono);
-  letter-spacing: -0.01em;
-}
-
-/* ── Grid ────────────────────────────────────────────── */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-}
-
-/* ── Card ────────────────────────────────────────────── */
-.card {
-  display: flex;
-  flex-direction: column;
-  padding: 18px 18px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: border-color 0.15s, transform 0.15s;
-  text-decoration: none;
-  color: inherit;
-  position: relative;
-  min-height: 132px;
-}
-.card:hover {
-  border-color: var(--accent);
-  transform: translateY(-1px);
-}
-.card.no-link { pointer-events: none; }
-.card.no-link:hover {
-  border-color: var(--border);
-  transform: none;
-}
-
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-.card-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-}
-.card-status {
-  font-family: var(--mono);
-  font-size: 9.5px;
-  font-weight: 600;
-  padding: 3px 7px;
-  border-radius: 4px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-.status-store    { background: rgba(6, 214, 160, 0.14); color: var(--green); }
-.status-built    { background: rgba(240, 180, 41, 0.14); color: var(--amber); }
-.status-public   { background: rgba(0, 212, 255, 0.14); color: var(--accent); }
-.status-research { background: rgba(139, 92, 246, 0.16); color: var(--violet); }
-.status-proto    { background: rgba(136, 136, 160, 0.16); color: var(--ink-mute); }
-.status-live     { background: rgba(255, 45, 135, 0.14); color: var(--pink); }
-
-.card-desc {
-  font-size: 13px;
-  color: var(--ink-soft);
-  line-height: 1.5;
-  flex: 1;
-  margin-bottom: 12px;
-}
-
-.card-tags {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: auto;
-}
-.tag {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--ink-mute);
-  background: var(--surface-2);
-  padding: 2px 7px;
-  border-radius: 3px;
-  letter-spacing: -0.01em;
-  font-weight: 500;
-}
-
-/* ── Footer ──────────────────────────────────────────── */
-footer {
-  margin-top: 64px;
-  padding-top: 32px;
-  border-top: 1px solid var(--border);
-  color: var(--ink-mute);
-  font-size: 13px;
-  line-height: 1.6;
-}
-footer a { color: var(--accent); text-decoration: none; }
-footer .legend {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 18px;
-  font-family: var(--mono);
-  font-size: 11px;
-}
-footer .legend span { color: var(--ink-mute); }
+body{margin:0;background:#8cbbd6;color:#111;font:18px/1.45 system-ui,-apple-system,sans-serif}
+main{max-width:860px;padding:44px 40px 80px}
+h1{font-size:34px;line-height:1.15;margin:0 0 14px}
+h2{font-size:20px;margin:52px 0 12px}
+p{max-width:620px;margin:0 0 14px}
+a{color:#111;text-underline-offset:3px} a:hover{background:#fff}
+dl{margin:0;display:grid;grid-template-columns:230px 1fr;gap:10px 26px}
+dt,dd{margin:0}
+@media(max-width:640px){main{padding:28px 20px 60px}dl{display:block}dd{margin:2px 0 16px}}
 </style>
 </head>
 <body>
-<div class="page">
-
-  <!-- HEADER ────────────────────────────────────────── -->
-  <header class="header">
-    <div class="eyebrow">Selected work · from more than 200 projects · since late 2025</div>
-    <h1>Marion Moranetz</h1>
-    <p class="sub">
-      <span class="em">Tools for founders, and small apps about how people decide.</span> Apple has approved 15 of my iPhone apps since late 2025. This is the work I'd show first, including the parts I had to correct.
-    </p>
-    <div class="meta-bar">
-      <a href="https://github.com/Moranetz">github.com/Moranetz</a>
-      <span>·</span>
-      <a href="https://linkedin.com/in/moranetz">linkedin/moranetz</a>
-      <span>·</span>
-      <a href="mailto:Marion.m.moranetz@gmail.com">email</a>
-    </div>
-  </header>
-
-  <section>
-    <div class="section-head">
-      <span class="section-num">01</span>
-      <span class="section-title">For founders</span>
-      <span class="section-note">start here</span>
-    </div>
-    <div class="grid">
-      <a class="card" href="https://moranetz.github.io/who-to-email-first/">
-        <div class="card-top">
-          <div class="card-title">Who should I email first?</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">Silence from investors says less than founders think it does. If one fund in ten would answer you, ten emails with no reply still happen 35% of the time. This page takes your round and names five of 146 funds to write to first.</p>
-        <div class="card-tags"><span class="tag">web</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/poseprompter-stripe-teardown">
-        <div class="card-top">
-          <div class="card-title">Before you charge anyone</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">A sale, to the software recording it, is only a message saying a sale happened. Mine believed messages from anyone, and the same one twice. This is for founders adding Stripe: my mistakes, tested code, and a script that looks for them in yours.</p>
-        <div class="card-tags"><span class="tag">guide + tool</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/gtm-teardowns">
-        <div class="card-top">
-          <div class="card-title">How nine software companies sell</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">Companies are often most candid when they're writing for somebody else. A contractor's job ad names its accounting software, and so tells a software seller who to call. I read nine companies this way, from Stripe to Agave: who buys, what they charge, where they're exposed.</p>
-        <div class="card-tags"><span class="tag">research</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/sales-instrument">
-        <div class="card-top">
-          <div class="card-title">Sales Instrument</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">A fair test can be too small to be worth running. If a new cold email opener lifts replies from 5% to 9%, sending 100 of each will show it about one time in six. I'd planned a test that size and written down 85%. This calculator is for anyone comparing two emails.</p>
-        <div class="card-tags"><span class="tag">web calculator</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/ae-playbook">
-        <div class="card-top">
-          <div class="card-title">Sales Playbook</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">The question that makes a first sales call feel comfortable is usually the one you should stop asking. Founders can spend the whole call on how things work today and never reach what the problem costs. This playbook puts the questions in order, with emails, 14 objections and help for stalled deals.</p>
-        <div class="card-tags"><span class="tag">guide</span></div>
-      </a>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-head">
-      <span class="section-num">02</span>
-      <span class="section-title">Checking what people say</span>
-      <span class="section-note">including where I was wrong</span>
-    </div>
-    <div class="grid">
-      <a class="card" href="https://github.com/Moranetz/closing-evidence-atlas">
-        <div class="card-top">
-          <div class="card-title">Closing Evidence Atlas</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">An empty search can be a fact about your vocabulary. I looked for experiments on 39 sales-closing techniques and reported 15 as untested. Salespeople say mirroring; researchers say verbal mimicry, and had tested it. At least three of the 15 were wrong.</p>
-        <div class="card-tags"><span class="tag">research</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/mechanism-detector">
-        <div class="card-top">
-          <div class="card-title">Mechanism Detector</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">Most pressure doesn't use the words people warn you about. Paste in an AI chat and this page names the persuasion techniques, shows the words that gave them away and suggests a question to ask back.</p>
-        <div class="card-tags"><span class="tag">web</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/cognitive-attack-surface">
-        <div class="card-top">
-          <div class="card-title">Cognitive Attack Surface</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">You learn what an app wants from you when you try to leave. In a Harvard working paper, the companion app Replika met 31% of goodbyes with a manipulation tactic. Another app did it zero times in 200. This is a list of twelve ways products influence people, each with a yes-or-no check.</p>
-        <div class="card-tags"><span class="tag">research</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/clearframe-public">
-        <div class="card-top">
-          <div class="card-title">ClearFrame</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">Ask for common ground and you'll be handed some, whether or not it was there. ClearFrame reads an article, points out the persuasive wording and gives the best case for each side without party names.</p>
-        <div class="card-tags"><span class="tag">web + Chrome</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/shock-response">
-        <div class="card-top">
-          <div class="card-title">Shock Response</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">You find out what a working relationship was made of when one person leaves the job. If the calls go to the successor, they belonged to the role. If they follow the person, it was something else. This sets out seven explanations for why people stay in touch and what each predicts.</p>
-        <div class="card-tags"><span class="tag">research</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/lsm-discovery">
-        <div class="card-top">
-          <div class="card-title">LSM Discovery</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">Two people can match each other's language while refusing each other. This Python tool compares how both sides use small words like the, to and we, which some researchers link to rapport. A friendly exchange about a meeting scores 0.51. A made-up standoff in near-identical sentences scores 0.77. It hasn't been tested on real sales calls.</p>
-        <div class="card-tags"><span class="tag">Python</span></div>
-      </a>
-      <a class="card" href="https://moranetz.github.io/pam1-bandit/">
-        <div class="card-top">
-          <div class="card-title">PAM1 Bandit</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">The habit that's hardest to drop can come from the reward you could count on least. A simulated fruit fly learns a slot machine, then the machine stops paying. Trained on a small win every time, it still pulls 23% of the time. Trained on a win four times bigger, one pull in four, it pulls 84%.</p>
-        <div class="card-tags"><span class="tag">simulation</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/apca-gate">
-        <div class="card-top">
-          <div class="card-title">APCA Gate</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">A design can pass the rule and still be hard to read. Grey #868686 on a dark background scores 4.52 where 4.5 is a pass, yet a newer contrast model puts it far below what reading needs. This one-file checker shows both answers and stops when they fall short.</p>
-        <div class="card-tags"><span class="tag">design tool</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/Persuasion-Max">
-        <div class="card-top">
-          <div class="card-title">Persuasion-Max</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">It's easy to build a rule into a model and then discover it as a finding. This one guesses how a reader will take a line of copy. It reported that personality could move the result by 21.8 points. I had written the rules that did it, and without them the gap was gone.</p>
-        <div class="card-tags"><span class="tag">Python</span></div>
-      </a>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-head">
-      <span class="section-num">03</span>
-      <span class="section-title">Conversation practice</span>
-      <span class="section-note">iPhone and web</span>
-    </div>
-    <div class="grid">
-      <a class="card" href="https://github.com/Moranetz/read-the-room-ios">
-        <div class="card-top">
-          <div class="card-title">Read the Room</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">Honesty starts to look like a tactic once you've practised it for points. In this iPhone game you read someone's texts and build a reply. Some goals are selfish, like getting a coworker's client list.</p>
-        <div class="card-tags"><span class="tag">iPhone</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/persuade-me">
-        <div class="card-top">
-          <div class="card-title">Persuade Me</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">The person deciding about you is often worrying about how they'll look. In this practice app a client is afraid of seeming foolish for hiring you, and a landlord that his son thinks he's a pushover.</p>
-        <div class="card-tags"><span class="tag">web</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/tension-lab">
-        <div class="card-top">
-          <div class="card-title">Tension Lab</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">People often pick the smallest subject available to say the biggest thing they mean. Two people outside after a date discuss whether it's too late for coffee. Two others argue about Thai food.</p>
-        <div class="card-tags"><span class="tag">web</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/closer-gym">
-        <div class="card-top">
-          <div class="card-title">Closer Gym</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">The reason people give for saying no is often just the one they can say out loud. In this practice game each of 15 buyers has a stated reason and a real one.</p>
-        <div class="card-tags"><span class="tag">web</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/reality-distortion-ios">
-        <div class="card-top">
-          <div class="card-title">Reality Distortion</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">Any game that scores persuasion has to decide what losing politely is worth. In this one it's worth very little. Eight characters push back, and you build a reply from six parts. The gentlest replies never earn half the points a win needs.</p>
-        <div class="card-tags"><span class="tag">iPhone</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/mindcraft-ios">
-        <div class="card-top">
-          <div class="card-title">MindCraft</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">The lesson that helps you notice a sales trick is the same lesson that helps you use it. This iPhone app teaches seven persuasion techniques in short rounds.</p>
-        <div class="card-tags"><span class="tag">iPhone</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/viraliq-ios">
-        <div class="card-top">
-          <div class="card-title">ViralIQ</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">The words that keep a claim honest are often the first ones cut to make it travel. In this iPhone game about opening lines, one round has you remove the weak word, and it's usually "probably", "might" or "I think".</p>
-        <div class="card-tags"><span class="tag">iPhone</span></div>
-      </a>
-      <div class="card no-link">
-        <div class="card-top">
-          <div class="card-title">Tells</div>
-          <span class="card-status status-proto">Private</span>
-        </div>
-        <p class="card-desc">You learn more from who didn't answer than from who looked nervous. In this iPhone game four people reply to one question and you find the one who only seemed to.</p>
-        <div class="card-tags"><span class="tag">iPhone</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-head">
-      <span class="section-num">04</span>
-      <span class="section-title">Decisions</span>
-      <span class="section-note">for a mind that keeps changing</span>
-    </div>
-    <div class="grid">
-      <a class="card" href="https://github.com/Moranetz/WeighIt">
-        <div class="card-top">
-          <div class="card-title">WeighIt</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">The idea nobody has checked usually looks like the strongest one. This decision app ranks your explanations by what counts against them, so a blank one used to win. Now it won't name a leader until half the evidence has been rated.</p>
-        <div class="card-tags"><span class="tag">iPhone + Android</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/weight-and-watt">
-        <div class="card-top">
-          <div class="card-title">Weight &amp; Watt</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">A measurement can be wrong every day and still tell you what to do. This iPhone app works out what you burn from what you ate and how your weight moved.</p>
-        <div class="card-tags"><span class="tag">iPhone</span></div>
-      </a>
-      <a class="card" href="https://github.com/Moranetz/iq">
-        <div class="card-top">
-          <div class="card-title">CORTEX</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">A test can be right 99% of the time and wrong about almost everyone it flags. In this reasoning game for teenagers you guess the odds that Priya has a rare disease, then learn it's about 1%.</p>
-        <div class="card-tags"><span class="tag">web + iPhone</span></div>
-      </a>
-      <div class="card no-link">
-        <div class="card-top">
-          <div class="card-title">Forecast</div>
-          <span class="card-status status-proto">Private</span>
-        </div>
-        <p class="card-desc">Anything that predicts your body should have to show you how often it's been right. Forecast is an iPhone cycle app that looks like a weather app.</p>
-        <div class="card-tags"><span class="tag">iPhone</span></div>
-      </div>
-      <div class="card no-link">
-        <div class="card-top">
-          <div class="card-title">Cabinet</div>
-          <span class="card-status status-proto">Private</span>
-        </div>
-        <p class="card-desc">The person who can say yes and the person who gets you the yes are often two different people. This iPhone app maps a group decision with title and influence scored apart.</p>
-        <div class="card-tags"><span class="tag">iPhone</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-head">
-      <span class="section-num">05</span>
-      <span class="section-title">Games</span>
-      <span class="section-note">quieter ones</span>
-    </div>
-    <div class="grid">
-      <a class="card" href="https://github.com/Moranetz/the-witness">
-        <div class="card-top">
-          <div class="card-title">Witness Walk</div>
-          <span class="card-status status-public">Public</span>
-        </div>
-        <p class="card-desc">A ruined place has to be partly alive before its ruins are any use. In this quiet iPhone game you arrive among dead trees with three seeds.</p>
-        <div class="card-tags"><span class="tag">iPhone</span></div>
-      </a>
-      <div class="card no-link">
-        <div class="card-top">
-          <div class="card-title">Somnium</div>
-          <span class="card-status status-proto">Private</span>
-        </div>
-        <p class="card-desc">A kind offer can frighten someone who's learned that kindness comes with something. In this small dream game a creature is scared or stubborn, and you have four chances to say something it can hear.</p>
-        <div class="card-tags"><span class="tag">iPhone + web</span></div>
-      </div>
-      <div class="card no-link">
-        <div class="card-top">
-          <div class="card-title">Obluda</div>
-          <span class="card-status status-proto">Private</span>
-        </div>
-        <p class="card-desc">A name only means something while there's somebody left to answer to it. In this iPhone game you're a creature with no name, so you ask people for theirs.</p>
-        <div class="card-tags"><span class="tag">iPhone</span></div>
-      </div>
-      <div class="card no-link">
-        <div class="card-top">
-          <div class="card-title">Still Waters</div>
-          <span class="card-status status-proto">Private</span>
-        </div>
-        <p class="card-desc">Someone who can't say no to you hasn't really agreed. In this iPhone story you look after people who arrive hurt, and you can ask them for coins.</p>
-        <div class="card-tags"><span class="tag">iPhone</span></div>
-      </div>
-      <div class="card no-link">
-        <div class="card-top">
-          <div class="card-title">PRICE</div>
-          <span class="card-status status-proto">Private</span>
-        </div>
-        <p class="card-desc">Being fired is only a punishment if it costs you something. In this browser card game you run a drug company and set the prices.</p>
-        <div class="card-tags"><span class="tag">web</span></div>
-      </div>
-      <div class="card no-link">
-        <div class="card-top">
-          <div class="card-title">Stay Blurry</div>
-          <span class="card-status status-proto">Private</span>
-        </div>
-        <p class="card-desc">A legend only lasts as long as the evidence is bad. In this game Squatch isn't hiding from hunters. He's hiding from camera drones, and each one wants a single clear photo.</p>
-        <div class="card-tags"><span class="tag">iPhone</span></div>
-      </div>
-      <a class="card" href="https://egregore-nine.vercel.app">
-        <div class="card-top">
-          <div class="card-title">Egregore</div>
-          <span class="card-status status-proto">Playable</span>
-        </div>
-        <p class="card-desc">In some fights, holding still does more than hitting back. In this browser game you pick a fear and fight something made of it. You can strike by dragging through the dark. If you stop moving, a shield forms, you heal, and its attacks bounce back at it.</p>
-        <div class="card-tags"><span class="tag">web</span></div>
-      </a>
-    </div>
-  </section>
-
-  <!-- 7 · CLOSING ────────────────────────────────────── -->
-  <section>
-    <div class="section-head">
-      <span class="section-num">06</span>
-      <span class="section-title">What's not here</span>
-      <span class="section-note">private projects</span>
-    </div>
-    <div style="max-width: 720px; font-size: 14px; color: var(--ink-soft); line-height: 1.65;">
-      <p style="margin-bottom: 12px;">Most of my other projects are private because they're unfinished, history or built for a client. If you want to see the code behind a prototype, ask me.</p>
-    </div>
-  </section>
-
-  <!-- FOOTER ─────────────────────────────────────────── -->
-  <footer>
-    <div>Marion Moranetz · <a href="https://github.com/Moranetz">github.com/Moranetz</a> · <a href="https://linkedin.com/in/moranetz">linkedin/moranetz</a> · <a href="mailto:Marion.m.moranetz@gmail.com">Marion.m.moranetz@gmail.com</a></div>
-    <div class="legend">
-      <span><strong style="color: var(--accent);">■</strong> Public on GitHub</span>
-      <span><strong style="color: var(--ink-mute);">■</strong> Private. Ask me for a look</span>
-    </div>
-  </footer>
-
-</div>
+<main>
+<h1>Things I've made</h1>
+<p>I'm Marion Moranetz. I'm a founder in San Francisco, moving into investing. Since late 2025 I've started more than 200 projects. These are the ones I'd show you, including some I got wrong.</p>
+<p><a href="https://moranetz.github.io/">Home page</a>, <a href="https://github.com/Moranetz">GitHub</a>, <a href="https://linkedin.com/in/moranetz">LinkedIn</a>, or <a href="mailto:Marion.m.moranetz@gmail.com">email me</a>.</p>
+<h2>If you're starting a company</h2>
+<dl>
+<dt><a href="https://moranetz.github.io/who-to-email-first/">Who should I email first?</a></dt><dd>Type in the round you're raising. It picks five funds to write to, out of 146, and tells you which ones look wrong and why.</dd>
+<dt><a href="https://github.com/Moranetz/poseprompter-stripe-teardown">Before you charge anyone</a></dt><dd>The Stripe mistakes I made in my own app, code that avoids them, and a script that looks for them in yours.</dd>
+<dt><a href="https://github.com/Moranetz/gtm-teardowns">How nine software companies sell</a></dt><dd>Written from the outside in June. In December I went back to test the ideas, and most of them failed.</dd>
+<dt><a href="https://github.com/Moranetz/sales-instrument">Cold email calculator</a></dt><dd>How many emails you'd have to send before you could tell which of two is better. It's usually more than you'd think.</dd>
+<dt><a href="https://github.com/Moranetz/ae-playbook">Sales playbook</a></dt><dd>For a founder with a sales call on Thursday who has never sold anything. Questions, emails, 14 objections.</dd>
+</dl>
+<h2>Things I tried to measure</h2>
+<dl>
+<dt><a href="https://github.com/Moranetz/closing-evidence-atlas">Closing Evidence Atlas</a></dt><dd>I looked for experiments on 39 sales-closing techniques and got it wrong. The corrections are in there with the data.</dd>
+<dt><a href="https://github.com/Moranetz/Persuasion-Max">Persuasion-Max</a></dt><dd>A model that guesses how someone will take a line of copy. Its best result turned out to be a rule I'd typed in.</dd>
+<dt><a href="https://moranetz.github.io/pam1-bandit/">PAM-1 Bandit</a></dt><dd>A simulated fruit fly at a slot machine. You can change the odds and watch what it learns.</dd>
+<dt><a href="https://moranetz.github.io/detector/">AI Manipulation Detector</a></dt><dd>Paste in a chat with an AI. It marks the pressure tactics and gives you something to ask back.</dd>
+<dt><a href="https://github.com/Moranetz/cognitive-attack-surface">Cognitive Attack Surface</a></dt><dd>Twelve ways products work on people, with yes-or-no checks. I tried it on Replika and couldn't finish.</dd>
+<dt><a href="https://github.com/Moranetz/clearframe-public">ClearFrame</a></dt><dd>Takes an article apart: what it says, how it pushes, and the best case for each side. Web and Chrome.</dd>
+<dt><a href="https://github.com/Moranetz/shock-response">Shock Response</a></dt><dd>When someone leaves a job, which of their contacts stay in touch? Seven explanations and what each one predicts.</dd>
+<dt><a href="https://github.com/Moranetz/lsm-discovery">LSM Discovery</a></dt><dd>A Python tool that compares how two people use small words like "the" and "we".</dd>
+<dt><a href="https://github.com/Moranetz/apca-gate">APCA Gate</a></dt><dd>Checks whether text on a dark screen can be read. One Python file.</dd>
+</dl>
+<h2>Practice for difficult conversations</h2>
+<dl>
+<dt><a href="https://github.com/Moranetz/read-the-room-ios">Read the Room</a></dt><dd>Someone texts you. Work out what they mean and build a reply. iPhone.</dd>
+<dt><a href="https://github.com/Moranetz/persuade-me">Persuade Me</a></dt><dd>Twelve situations, from a sold-out restaurant to a sceptical investor. You answer out loud.</dd>
+<dt><a href="https://github.com/Moranetz/closer-gym">Closer Gym</a></dt><dd>Fifteen buyers, each with the reason they give you and the real one.</dd>
+<dt><a href="https://github.com/Moranetz/tension-lab">Tension Lab</a></dt><dd>Six exercises in hearing what a conversation is about when nobody says it.</dd>
+<dt><a href="https://github.com/Moranetz/reality-distortion-ios">Reality Distortion</a></dt><dd>Eight people push back on you. Being gentle never wins, because of how I set the points. iPhone.</dd>
+<dt><a href="https://github.com/Moranetz/mindcraft-ios">MindCraft</a></dt><dd>Seven persuasion techniques, eight questions each. iPhone.</dd>
+<dt><a href="https://github.com/Moranetz/viraliq-ios">ViralIQ</a></dt><dd>Judge opening lines, or tap the word that weakens one. iPhone.</dd>
+</dl>
+<h2>For deciding things</h2>
+<dl>
+<dt><a href="https://github.com/Moranetz/WeighIt">WeighIt</a></dt><dd>List your explanations, add what you know, and see which has the least against it. iPhone and Android.</dd>
+<dt><a href="https://github.com/Moranetz/weight-and-watt">Weight &amp; Watt</a></dt><dd>Works out what you burn from what you ate and what the scale did. iPhone.</dd>
+<dt><a href="https://github.com/Moranetz/iq">CORTEX</a></dt><dd>A reasoning game for teenagers, with rare diseases and dead cobras. Web and iPhone.</dd>
+</dl>
+<h2>Games</h2>
+<dl>
+<dt><a href="https://github.com/Moranetz/the-witness">Witness Walk</a></dt><dd>You arrive among dead trees with three seeds. No enemies, and no way to lose. iPhone.</dd>
+<dt><a href="https://egregore-nine.vercel.app">Egregore</a></dt><dd>Pick a fear and fight something made of it. Holding still is one of the moves. Web.</dd>
+</dl>
+<h2>Not public yet</h2>
+<p>Forecast, a cycle app that looks like a weather app. Cabinet, for working out who really decides in a group. Tells, where four people answer one question and one of them only seems to. And five games: Somnium, Obluda, Still Waters, PRICE and Stay Blurry.</p>
+<p>If you want to see one, ask me.</p>
+</main>
 </body>
 </html>
